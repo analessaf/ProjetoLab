@@ -1,0 +1,40 @@
+### GET
+GET http://localhost:8080/fci/api/vagas
+
+###
+
+### GET
+GET http://localhost:8080/fci/api/vagas/1
+
+###
+
+### POST
+POST http://localhost:8080/fci/api/vagas
+Content-Type: application/json
+
+{
+  "titulo": "Dev Backend",
+  "descricao": "Trabalhar com APIs REST",
+  "publicacao": "2025-10-10",
+  "ativo": true,
+  "idEmpresa": 1
+}
+
+###
+
+### PUT
+PUT http://localhost:8080/fci/api/vagas/1
+Content-Type: application/json
+
+{
+  "titulo": "Dev Java Senior",
+  "descricao": "Backend com Spring Boot",
+  "publicacao": "2025-10-01",
+  "ativo": true,
+  "idEmpresa": 1
+}
+
+###
+
+### DELETE
+DELETE http://localhost:8080/fci/api/vagas/2

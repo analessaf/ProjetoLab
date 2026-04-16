@@ -1,0 +1,36 @@
+### GET
+GET http://localhost:8080/fci/api/empresas
+
+###
+
+### GET
+GET http://localhost:8080/fci/api/empresas/1
+
+###
+
+### POST
+POST http://localhost:8080/fci/api/empresas
+Content-Type: application/json
+
+{
+  "nome": "Nova Empresa XPTO",
+  "cnpj": "00.000.000/0001-00",
+  "email": "contato@xpto.com"
+}
+
+###
+
+### PUT
+PUT http://localhost:8080/fci/api/empresas/1
+Content-Type: application/json
+
+{
+  "nome": "Empresa Alfa Atualizada",
+  "cnpj": "12.345.678/0001-90",
+  "email": "novoemail@empresa.com"
+}
+
+###
+
+### DELETE
+DELETE http://localhost:8080/fci/api/empresas/2
