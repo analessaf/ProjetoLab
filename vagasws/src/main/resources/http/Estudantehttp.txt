@@ -13,10 +13,10 @@ POST http://localhost:8080/fci/api/estudantes
 Content-Type: application/json
 
 {
-  "nome": "Novo Estudante",
-  "email": "novo@email.com",
-  "nascimento": "2000-01-01",
-  "anoIngresso": 2022
+  "nome": "Novo Estudante aluno",
+  "email": "novoano@email.com",
+  "nascimento": "2010-10-01",
+  "anoIngresso": 2024
 }
 
 ###
@@ -26,10 +26,10 @@ PUT http://localhost:8080/fci/api/estudantes/1
 Content-Type: application/json
 
 {
-  "nome": "Ana Atualizada",
-  "email": "ana@novo.com",
-  "nascimento": "2002-03-15",
-  "anoIngresso": 2020
+  "nome": "Ana lessa atualiz",
+  "email": "ana@novoanolindo.com",
+  "nascimento": "2005-03-07",
+  "anoIngresso": 2025
 }
 
 ###

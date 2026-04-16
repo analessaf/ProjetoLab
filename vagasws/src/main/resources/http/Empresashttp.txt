@@ -25,9 +25,9 @@ PUT http://localhost:8080/fci/api/empresas/1
 Content-Type: application/json
 
 {
-  "nome": "Empresa Alfa Atualizada",
-  "cnpj": "12.345.678/0001-90",
-  "email": "novoemail@empresa.com"
+  "nome": "Empresa de biscoitos",
+  "cnpj": "12.345.777/0001-30",
+  "email": "novoemail@callempresa.com"
 }
 
 ###

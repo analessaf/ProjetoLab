@@ -13,9 +13,9 @@ POST http://localhost:8080/fci/api/vagas
 Content-Type: application/json
 
 {
-  "titulo": "Dev Backend",
-  "descricao": "Trabalhar com APIs REST",
-  "publicacao": "2025-10-10",
+  "titulo": "Dev frontend",
+  "descricao": "Trabalhar com APIs",
+  "publicacao": "2025-01-10",
   "ativo": true,
   "idEmpresa": 1
 }
@@ -27,9 +27,9 @@ PUT http://localhost:8080/fci/api/vagas/1
 Content-Type: application/json
 
 {
-  "titulo": "Dev Java Senior",
-  "descricao": "Backend com Spring Boot",
-  "publicacao": "2025-10-01",
+  "titulo": "Dev Java junior",
+  "descricao": "Backend com Java",
+  "publicacao": "2025-10-10",
   "ativo": true,
   "idEmpresa": 1
 }
