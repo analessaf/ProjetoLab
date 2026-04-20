@@ -2,7 +2,9 @@ package vagasws;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -28,54 +30,40 @@ public class EstudanteController {
         estudantes.add(new Estudante(10, "Felipe Cardoso", "felipe.cardoso@email.com", "2000-08-27", 2018));
     }
 
+    @Autowired
+    private EstudanteRepository estRepo;
+
     @GetMapping("/fci/api/estudantes")
     public Iterable<Estudante> getEstudantes() {
-        return estudantes;
+        return estRepo.findAll();
     }
 
     @GetMapping("/fci/api/estudantes/{id}")
     public Estudante getEstudante(@PathVariable long id) {
-        for (Estudante e : estudantes) {
-            if (e.getId() == id) return e;
-        }
-        return null;
+        Optional<Estudante> estudante = estRepo.findById(id);
+        return estudante.orElse(null);
     }
 
     @PostMapping("/fci/api/estudantes")
-    public Estudante create(@RequestBody Estudante novo) {
-        long maiorId = 0;
-        for (Estudante e : estudantes) {
-            if (e.getId() > maiorId) maiorId = e.getId();
-        }
-        novo.setId(maiorId + 1);
-        estudantes.add(novo);
-        return novo;
+    public Estudante createEstudante(@RequestBody Estudante novo) {
+        return estRepo.save(novo);
     }
 
     @PutMapping("/fci/api/estudantes/{id}")
-    public Estudante update(@PathVariable long id, @RequestBody Estudante atualizado) {
-        for (Estudante e : estudantes) {
-            if (e.getId() == id) {
-                e.setNome(atualizado.getNome());
-                e.setEmail(atualizado.getEmail());
-                e.setNascimento(atualizado.getNascimento());
-                e.setAnoIngresso(atualizado.getAnoIngresso());
-                return e;
-            }
-        }
-        return null;
+    public Estudante updateEstudante(@PathVariable long id, @RequestBody Estudante atualizado) {
+        Optional<Estudante> estudanteOpt = estRepo.findById(id);
+        if (estudanteOpt.isEmpty()) return null;
+        Estudante estudante = estudanteOpt.get();
+        estudante.setNome(atualizado.getNome());
+        estudante.setEmail(atualizado.getEmail());
+        estudante.setNascimento(atualizado.getNascimento());
+        estudante.setAnoIngresso(atualizado.getAnoIngresso());
+
+        return estRepo.save(estudante);
     }
 
     @DeleteMapping("/fci/api/estudantes/{id}")
-    public Estudante delete(@PathVariable long id) {
-        Estudante removido = null;
-        for (Estudante e : estudantes) {
-            if (e.getId() == id) {
-                removido = e;
-                break;
-            }
-        }
-        if (removido != null) estudantes.remove(removido);
-        return removido;
+    public void deleteEstudante(@PathVariable long id) {
+        estRepo.deleteById(id);
     }
 }

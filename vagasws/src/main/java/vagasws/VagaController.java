@@ -2,7 +2,9 @@ package vagasws;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -25,55 +27,41 @@ public class VagaController {
         vagas.add(new Vaga(7, "Programador Full Stack", "Desenvolvimento de aplicações web frontend e backend com foco em automação.", "2025-10-04", true, 2));
     }
 
+    @Autowired
+    private VagaRepository vagaRepo;
+
     @GetMapping("/fci/api/vagas")
     public Iterable<Vaga> getVagas() {
-        return vagas;
+        return vagaRepo.findAll();
     }
 
     @GetMapping("/fci/api/vagas/{id}")
     public Vaga getVaga(@PathVariable long id) {
-        for (Vaga v : vagas) {
-            if (v.getId() == id) return v;
-        }
-        return null;
+        Optional<Vaga> vaga = vagaRepo.findById(id);
+        return vaga.orElse(null);
     }
 
     @PostMapping("/fci/api/vagas")
-    public Vaga create(@RequestBody Vaga nova) {
-        long maiorId = 0;
-        for (Vaga v : vagas) {
-            if (v.getId() > maiorId) maiorId = v.getId();
-        }
-        nova.setId(maiorId + 1);
-        vagas.add(nova);
-        return nova;
+    public Vaga createVaga(@RequestBody Vaga nova) {
+        return vagaRepo.save(nova);
     }
 
     @PutMapping("/fci/api/vagas/{id}")
-    public Vaga update(@PathVariable long id, @RequestBody Vaga atualizada) {
-        for (Vaga v : vagas) {
-            if (v.getId() == id) {
-                v.setTitulo(atualizada.getTitulo());
-                v.setDescricao(atualizada.getDescricao());
-                v.setPublicacao(atualizada.getPublicacao());
-                v.setAtivo(atualizada.isAtivo());
-                v.setIdEmpresa(atualizada.getIdEmpresa());
-                return v;
-            }
-        }
-        return null;
+    public Vaga updateVaga(@PathVariable long id, @RequestBody Vaga atualizada) {
+        Optional<Vaga> vagaOpt = vagaRepo.findById(id);
+        if (vagaOpt.isEmpty()) return null;
+        Vaga vaga = vagaOpt.get();
+        vaga.setTitulo(atualizada.getTitulo());
+        vaga.setDescricao(atualizada.getDescricao());
+        vaga.setPublicacao(atualizada.getPublicacao());
+        vaga.setAtivo(atualizada.isAtivo());
+        vaga.setIdEmpresa(atualizada.getIdEmpresa());
+
+        return vagaRepo.save(vaga);
     }
 
     @DeleteMapping("/fci/api/vagas/{id}")
-    public Vaga delete(@PathVariable long id) {
-        Vaga removida = null;
-        for (Vaga v : vagas) {
-            if (v.getId() == id) {
-                removida = v;
-                break;
-            }
-        }
-        if (removida != null) vagas.remove(removida);
-        return removida;
+    public void deleteVaga(@PathVariable long id) {
+        vagaRepo.deleteById(id);
     }
 }

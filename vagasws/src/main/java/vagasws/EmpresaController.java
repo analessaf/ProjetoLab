@@ -2,7 +2,9 @@ package vagasws;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -22,62 +24,40 @@ public class EmpresaController {
         empresas.add(new Empresa(5, "Epsilon Digital", "33.444.555/0001-66", "email@epsilondigital.com"));
     }
 
+    @Autowired
+    private EmpresaRepository empRepo;
+
     @GetMapping("/fci/api/empresas")
     public Iterable<Empresa> getEmpresas() {
-        return empresas;
+        return empRepo.findAll();
     }
 
     @GetMapping("/fci/api/empresas/{id}")
     public Empresa getEmpresa(@PathVariable long id) {
-        Empresa resposta = null;
-        for(Empresa e : empresas) {
-            if (e.getId() == id) {
-                resposta = e;
-                break;
-            }
-        }
-        return resposta;
+        Optional<Empresa> empresa = empRepo.findById(id);
+        return empresa.orElse(null);
     }
 
     @PostMapping("/fci/api/empresas")
     public Empresa createEmpresa(@RequestBody Empresa novaEmpresa) {
-        long maiorId = 1;
-        for(Empresa e: empresas) {
-            if (e.getId() > maiorId) {
-                maiorId = e.getId();
-            }
-        }
-        long novoId = maiorId + 1;
-        novaEmpresa.setId(novoId);
-        empresas.add(novaEmpresa);
-        return novaEmpresa;
+        return empRepo.save(novaEmpresa);
     }
 
     @PutMapping("/fci/api/empresas/{id}")
     public Empresa updateEmpresa(@PathVariable long id, @RequestBody Empresa empresaAtualizada) {
-        for (Empresa e : empresas) {
-            if (e.getId() == id) {
-                e.setNome(empresaAtualizada.getNome());
-                e.setCnpj(empresaAtualizada.getCnpj());
-                e.setEmail(empresaAtualizada.getEmail());
-                return e;
-            }
-        }
-        return null;
+        Optional<Empresa> empresaOpt = empRepo.findById(id);
+        if (empresaOpt.isEmpty()) return null;
+
+        Empresa empresa = empresaOpt.get();
+        empresa.setNome(empresaAtualizada.getNome());
+        empresa.setCnpj(empresaAtualizada.getCnpj());
+        empresa.setEmail(empresaAtualizada.getEmail());
+
+        return empRepo.save(empresa);
     }
 
     @DeleteMapping("/fci/api/empresas/{id}")
-    public Empresa deleteEmpresa(@PathVariable long id) {
-        Empresa removida = null;
-        for (Empresa e : empresas) {
-            if (e.getId() == id) {
-                removida = e;
-                break;
-            }
-        }
-        if (removida != null) {
-            empresas.remove(removida);
-        }
-        return removida;
+    public void deleteEmpresa(@PathVariable long id) {
+        empRepo.deleteById(id);
     }
 }
