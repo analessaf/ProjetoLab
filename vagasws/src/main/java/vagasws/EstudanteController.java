@@ -31,27 +31,27 @@ public class EstudanteController {
     }
 
     @Autowired
-    private EstudanteRepository estRepo;
+    private EstudanteRepository estudanteRepo;
 
     @GetMapping("/fci/api/estudantes")
     public Iterable<Estudante> getEstudantes() {
-        return estRepo.findAll();
+        return estudanteRepo.findAll();
     }
 
     @GetMapping("/fci/api/estudantes/{id}")
     public Estudante getEstudante(@PathVariable long id) {
-        Optional<Estudante> estudante = estRepo.findById(id);
+        Optional<Estudante> estudante = estudanteRepo.findById(id);
         return estudante.orElse(null);
     }
 
     @PostMapping("/fci/api/estudantes")
     public Estudante createEstudante(@RequestBody Estudante novo) {
-        return estRepo.save(novo);
+        return estudanteRepo.save(novo);
     }
 
     @PutMapping("/fci/api/estudantes/{id}")
     public Estudante updateEstudante(@PathVariable long id, @RequestBody Estudante atualizado) {
-        Optional<Estudante> estudanteOpt = estRepo.findById(id);
+        Optional<Estudante> estudanteOpt = estudanteRepo.findById(id);
         if (estudanteOpt.isEmpty()) return null;
         Estudante estudante = estudanteOpt.get();
         estudante.setNome(atualizado.getNome());
@@ -59,11 +59,11 @@ public class EstudanteController {
         estudante.setNascimento(atualizado.getNascimento());
         estudante.setAnoIngresso(atualizado.getAnoIngresso());
 
-        return estRepo.save(estudante);
+        return estudanteRepo.save(estudante);
     }
 
     @DeleteMapping("/fci/api/estudantes/{id}")
     public void deleteEstudante(@PathVariable long id) {
-        estRepo.deleteById(id);
+        estudanteRepo.deleteById(id);
     }
 }

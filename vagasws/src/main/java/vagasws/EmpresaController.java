@@ -25,27 +25,27 @@ public class EmpresaController {
     }
 
     @Autowired
-    private EmpresaRepository empRepo;
+    private EmpresaRepository empresaRepo;
 
     @GetMapping("/fci/api/empresas")
     public Iterable<Empresa> getEmpresas() {
-        return empRepo.findAll();
+        return empresaRepo.findAll();
     }
 
     @GetMapping("/fci/api/empresas/{id}")
     public Empresa getEmpresa(@PathVariable long id) {
-        Optional<Empresa> empresa = empRepo.findById(id);
+        Optional<Empresa> empresa = empresaRepo.findById(id);
         return empresa.orElse(null);
     }
 
     @PostMapping("/fci/api/empresas")
     public Empresa createEmpresa(@RequestBody Empresa novaEmpresa) {
-        return empRepo.save(novaEmpresa);
+        return empresaRepo.save(novaEmpresa);
     }
 
     @PutMapping("/fci/api/empresas/{id}")
     public Empresa updateEmpresa(@PathVariable long id, @RequestBody Empresa empresaAtualizada) {
-        Optional<Empresa> empresaOpt = empRepo.findById(id);
+        Optional<Empresa> empresaOpt = empresaRepo.findById(id);
         if (empresaOpt.isEmpty()) return null;
 
         Empresa empresa = empresaOpt.get();
@@ -53,11 +53,11 @@ public class EmpresaController {
         empresa.setCnpj(empresaAtualizada.getCnpj());
         empresa.setEmail(empresaAtualizada.getEmail());
 
-        return empRepo.save(empresa);
+        return empresaRepo.save(empresa);
     }
 
     @DeleteMapping("/fci/api/empresas/{id}")
     public void deleteEmpresa(@PathVariable long id) {
-        empRepo.deleteById(id);
+        empresaRepo.deleteById(id);
     }
 }

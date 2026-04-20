@@ -11,7 +11,10 @@ import lombok.Setter;
 @NoArgsConstructor
 @AllArgsConstructor
 @Entity
+
 public class Empresa {
+    @Id
+    @GeneratedValue
     private long id;
     private String nome;
     private String cnpj;
